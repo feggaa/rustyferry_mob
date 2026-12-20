@@ -1,0 +1,21 @@
+[package]
+name = "ferry-mobile"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "cdylib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(target_os = "ios")'.dependencies]
+rf-nearby-ios = { package = "rf-nearby", path = "../../rustyfiles/crates/rf-nearby" }
+
+[target.'cfg(not(target_os = "ios"))'.dependencies]
+rf-nearby = { git = "https://github.com/gelenmedya/rustyfiles", rev = "5710b42d7aa87fea2130ea7f342352ca220b9ccb" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"

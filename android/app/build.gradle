@@ -77,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.rustyferry_mob"
+    namespace "com.rustyferry.mob"
     defaultConfig {
-        applicationId "com.rustyferry_mob"
+        applicationId "com.rustyferry.mob"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
@@ -106,6 +106,27 @@ android {
         }
     }
 }
+
+def ferryAbis = providers.gradleProperty('reactNativeArchitectures').get().split(',')*.trim()
+def ferryLibs = layout.buildDirectory.dir("generated/ferry/${ferryAbis.join('_')}/jniLibs")
+def ferryNdk = androidComponents.sdkComponents.ndkDirectory
+def buildFerry = tasks.register('buildFerry', Exec) {
+    workingDir rootProject.file('../rust')
+    environment 'ANDROID_NDK_HOME', ferryNdk.get().asFile.absolutePath
+    // Use the same toolchain that rustup installed the Android targets into.
+    def cargoHome = System.getenv('CARGO_HOME') ?: new File(System.getProperty('user.home'), '.cargo').absolutePath
+    def cargoBin = new File(cargoHome, 'bin')
+    def cargo = new File(cargoBin, File.separator == '\\' ? 'cargo.exe' : 'cargo')
+    if (cargo.isFile()) {
+        environment 'PATH', cargoBin.absolutePath + File.pathSeparator + System.getenv('PATH')
+    }
+    commandLine(cargo.isFile() ? cargo.absolutePath : 'cargo', 'ndk', '-o', ferryLibs.get().asFile.absolutePath,
+        '--platform', rootProject.ext.minSdkVersion.toString())
+    ferryAbis.each { abi -> args '-t', abi }
+    args 'build', '--release', '--manifest-path', 'Cargo.toml'
+}
+android.sourceSets.main.jniLibs.srcDir(ferryLibs.get().asFile)
+tasks.named('preBuild').configure { dependsOn(buildFerry) }
 
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin

@@ -1,0 +1,88 @@
+import { StyleSheet } from 'react-native';
+import { deepTide } from './colors';
+
+export const styles = StyleSheet.create({
+  button: {
+    minHeight: 44,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 24,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  mint: { backgroundColor: deepTide.accent },
+  quiet: { backgroundColor: deepTide.tileHover },
+  muted: { backgroundColor: 'transparent' },
+  buttonLabel: { color: deepTide.text, fontSize: 14, fontWeight: '700' },
+  dark: { color: deepTide.accentText },
+  radar: { alignItems: 'center', justifyContent: 'center', height: 278 },
+  ring: {
+    position: 'absolute',
+    borderWidth: 1,
+    borderRadius: 160,
+    borderColor: deepTide.accent,
+  },
+  radarRing: {
+    borderColor: deepTide.border,
+    backgroundColor: `${deepTide.accent}08`,
+  },
+  orbit: {
+    position: 'absolute',
+    width: 258,
+    height: 258,
+    borderRadius: 129,
+    alignItems: 'center',
+  },
+  comet: {
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    marginTop: -3,
+    backgroundColor: deepTide.accent,
+  },
+  beacon: {
+    width: 76,
+    height: 76,
+    borderRadius: 38,
+    backgroundColor: deepTide.accent,
+    justifyContent: 'center',
+    alignItems: 'center',
+    boxShadow: `0 0 38px ${deepTide.accent}66`,
+  },
+  sendIcon: {
+    width: 18, height: 18, alignItems: 'center', justifyContent: 'center',
+    transform: [{ scale: 0.45 }],
+  },
+  plane: { transform: [{ rotate: '-38deg' }, { translateX: 3 }] },
+  wing: {
+    borderLeftWidth: 38,
+    borderTopWidth: 14,
+    borderLeftColor: deepTide.accentText,
+    borderTopColor: 'transparent',
+  },
+  fold: {
+    borderLeftWidth: 33,
+    borderBottomWidth: 13,
+    borderLeftColor: `${deepTide.accentText}A6`,
+    borderBottomColor: 'transparent',
+    marginLeft: 5,
+  },
+  dot: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: deepTide.card,
+    borderWidth: 1,
+    borderColor: deepTide.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  initial: { color: deepTide.accent, fontWeight: '800' },
+  track: {
+    height: 6,
+    backgroundColor: deepTide.border,
+    borderRadius: 3,
+    overflow: 'hidden',
+  },
+  fill: { height: 6, backgroundColor: deepTide.accent, borderRadius: 3 },
+});
